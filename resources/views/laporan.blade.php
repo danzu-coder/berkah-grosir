@@ -26,7 +26,7 @@
             <select name="status">
                 <option value="">Semua</option>
                 @foreach (['lunas', 'tempo', 'sebagian'] as $s)
-                    <option @selected(($f['status'] ?? '') == $s)>{{ $s }}</option>
+                    <option value="{{ $s }}" @selected(($f['status'] ?? '') == $s)>{{ $s === 'tempo' ? 'tempo (semua belum lunas)' : $s }}</option>
                 @endforeach
             </select>
         </label>
@@ -70,7 +70,7 @@
                 <th>Tanggal</th>
                 <th>Toko</th>
                 <th>Item</th>
-                <th>Grand total</th>
+                <th>{{ ($f['category_id'] ?? null) ? 'Nilai kategori' : 'Grand total' }}</th>
                 <th>Pembayaran</th>
                 <th>Jatuh tempo</th>
                 <th>Status</th>
@@ -80,8 +80,8 @@
                     <td>{{ $i->no_faktur }}</td>
                     <td>{{ $i->tanggal_faktur->format('d/m/Y') }}</td>
                     <td>{{ $i->customer->nama_toko ?? 'Pembeli Umum' }}</td>
-                    <td>{{ $i->details->count() }}</td>
-                    <td>{{ number_format($i->grand_total, 0, ',', '.') }}</td>
+                    <td>{{ $i->jumlah_item }}</td>
+                    <td>{{ number_format($i->nilai, 0, ',', '.') }}</td>
                     <td>{{ $i->jenis_transaksi }}</td>
                     <td>{{ $i->tanggal_jatuh_tempo?->format('d/m/Y') ?? '-' }}</td>
                     <td>{{ $i->status_bayar }}</td>

@@ -22,6 +22,8 @@ PHP 8.3+, Laravel 13, MySQL, Blade, CSS, JavaScript
 8. `php artisan serve`, lalu buka http://127.0.0.1:8000
 
 ## Catatan
+- Diskon kasir dibatasi `DISKON_MAKS_KASIR` persen (default 5).
+- Jalankan pengujian dengan `php artisan test`.
 - Stok disimpan dalam satuan dasar; satuan besar dikonversi dengan kolom `isi_besar`.
 - Ekspor PDF memakai tombol "Cetak / PDF" (Simpan sebagai PDF di browser).
 

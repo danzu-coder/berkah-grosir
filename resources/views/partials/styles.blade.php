@@ -645,7 +645,7 @@
       .page {
         break-after: page;
       }
-      .page:last-of-type {
+      .page:nth-last-child(1 of .page) {
         break-after: auto;
       }
     }

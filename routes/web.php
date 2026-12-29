@@ -20,7 +20,7 @@ Route::middleware('auth')->group(function () {
     Route::middleware(AdminOnly::class)->group(function () {
         Route::get('/stok', [ReportController::class, 'stock']);
         Route::get('/master/{type}', [MasterController::class, 'index']);
-        Route::post('/master/{type}/{id?}', [MasterController::class, 'save']);
-        Route::delete('/master/{type}/{id}', [MasterController::class, 'destroy']);
+        Route::post('/master/{type}/{id?}', [MasterController::class, 'save'])->whereNumber('id');
+        Route::delete('/master/{type}/{id}', [MasterController::class, 'destroy'])->whereNumber('id');
     });
 });

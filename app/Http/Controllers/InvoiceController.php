@@ -2,6 +2,7 @@
 namespace App\Http\Controllers;
 use App\Models\{Customer, Invoice, Product};
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
@@ -13,22 +14,29 @@ class InvoiceController extends Controller
     }
     public function create()
     {
-        return view('faktur.create', ['customers' => Customer::orderBy('nama_toko')->get(), 'products' => Product::orderBy('nama_produk')->get()]);
+        return view('faktur.create', ['customers' => Customer::orderBy('nama_toko')->get(), 'products' => Product::orderBy('nama_produk')->get(['id', 'nama_produk', 'satuan', 'satuan_besar', 'isi_besar', 'harga_grosir', 'harga_besar', 'stok_gudang'])]);
     }
     public function store(Request $r)
     {
         $d = $r->validate([
+            'form_token' => 'required|uuid',
             'customer_id' => 'nullable|exists:customers,id|required_if:jenis_transaksi,tempo',
             'jenis_transaksi' => 'required|in:tunai,tempo',
             'tanggal_jatuh_tempo' => 'nullable|date|after_or_equal:today|required_if:jenis_transaksi,tempo',
             'metode' => 'required|in:tunai,transfer',
-            'diskon' => 'nullable|integer|min:0',
-            'dibayar' => 'nullable|integer|min:0',
+            'diskon' => 'nullable|integer|min:0|max:1000000000000',
+            'dibayar' => 'nullable|integer|min:0|max:1000000000000',
             'items' => 'required|array|min:1',
             'items.*.product_id' => 'required|exists:products,id',
             'items.*.unit' => 'required|in:dasar,besar',
             'items.*.qty' => 'required|integer|min:1|max:100000',
         ]);
+        // Satu form hanya boleh menghasilkan satu faktur
+        $kunci = 'faktur:'.$d['form_token'];
+        if (! Cache::add($kunci, true, now()->addDay())) {
+            return redirect('/faktur')->with('warn', 'Form ini sudah dikirim. Cek daftar faktur.');
+        }
+        try {
         [$invoice, $warning] = DB::transaction(function () use ($d, $r) {
             $customer = empty($d['customer_id']) ? null : Customer::lockForUpdate()->find($d['customer_id']);
             $products = Product::whereIn('id', array_column($d['items'], 'product_id'))->orderBy('id')->lockForUpdate()->get()->keyBy('id');
@@ -51,6 +59,8 @@ class InvoiceController extends Controller
             }
             $diskon = (int) ($d['diskon'] ?? 0);
             if ($diskon > $subtotal) throw ValidationException::withMessages(['diskon' => 'Diskon melebihi subtotal.']);
+            $maks = intdiv($subtotal * config('grosir.diskon_maks_kasir'), 100);
+            if (! $r->user()->isAdmin() && $diskon > $maks) throw ValidationException::withMessages(['diskon' => 'Diskon kasir maksimal Rp '.number_format($maks, 0, ',', '.').'.']);
             $total = $subtotal - $diskon;
             $tempo = $d['jenis_transaksi'] === 'tempo';
             $bayar = $tempo ? (int) ($d['dibayar'] ?? 0) : $total;
@@ -73,6 +83,9 @@ class InvoiceController extends Controller
                 'metode' => $d['metode'], 'user_id' => $r->user()->id,
             ]);
             $inv->details()->createMany($lines);
+            if ($tempo && $bayar) {
+                DB::table('payments')->insert(['invoice_id' => $inv->id, 'jumlah' => $bayar, 'metode' => $d['metode'], 'user_id' => $r->user()->id, 'created_at' => now(), 'updated_at' => now()]);
+            }
             foreach ($need as $id => $qty) {
                 $p = $products[$id];
                 $p->decrement('stok_gudang', $qty);
@@ -81,6 +94,10 @@ class InvoiceController extends Controller
             }
             return [$inv, $warning];
         }, 3);
+        } catch (\Throwable $e) {
+            Cache::forget($kunci);
+            throw $e;
+        }
         return redirect()->route('faktur.show', $invoice)->with('ok', "Faktur $invoice->no_faktur tersimpan.")->with('warn', $warning);
     }
     public function show(Invoice $invoice)

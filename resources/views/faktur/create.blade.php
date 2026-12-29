@@ -6,6 +6,7 @@
 
     <form method="post" action="/faktur">
         @csrf
+        <input type="hidden" name="form_token" value="{{ Str::uuid() }}">
 
         <div class="box grid">
             <label>

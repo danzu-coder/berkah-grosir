@@ -2,10 +2,23 @@
 @section('judul', 'Masuk — Berkah Grosir')
 
 @section('isi')
+    <style>
+        /* Teks berada di depan lingkaran merah */
+        .login-art > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Tulisan pada label kuning agar terbaca */
+        .login-art .pill {
+            color: var(--ink);
+        }
+    </style>
+
     <div class="login-wrap">
         <section class="login-art">
             <div class="eyebrow" style="color:var(--yellow)">YOUR BUSINESS • YOUR STORY</div>
-            <h1>JALANKAN BISNIS<span>SEPERTI HERO.</span></h1>
+            <h1>EVERY INVOICE<span>HAS A STORY.</span></h1>
             <p>Kelola penjualan, stok, dan pelanggan dalam satu panel. Setiap transaksi adalah cerita baru.</p>
             <div class="pill" style="width:max-content;margin-top:12px">BERKAH GROSIR / EST. 2026</div>
         </section>
@@ -14,7 +27,7 @@
             <form method="post" class="login-card">
                 @csrf
                 <div class="login-stamp">WELCOME BACK!</div>
-                <div class="eyebrow">CHAPTER 00 / AUTHENTICATION</div>
+                <div class="eyebrow"> AUTHENTICATION</div>
                 <h2 style="font-size:38px">Masuk ke Panel</h2>
                 <p class="muted">Masukkan akun untuk melanjutkan pekerjaanmu.</p>
 

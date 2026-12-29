@@ -27,9 +27,17 @@ class ReportController extends Controller
             ->when($f['dari'] ?? null, fn ($q, $v) => $q->whereDate('tanggal_faktur', '>=', $v))
             ->when($f['sampai'] ?? null, fn ($q, $v) => $q->whereDate('tanggal_faktur', '<=', $v))
             ->when($f['customer_id'] ?? null, fn ($q, $v) => $q->where('customer_id', $v))
-            ->when($f['status'] ?? null, fn ($q, $v) => $q->where('status_bayar', $v))
+            ->when($f['status'] ?? null, fn ($q, $v) => $v === 'tempo' ? $q->where('sisa_piutang', '>', 0) : $q->where('status_bayar', $v))
             ->when($cat, fn ($q) => $q->whereHas('details.product', fn ($p) => $p->where('category_id', $cat)))
             ->orderBy('id')->get();
+        // Nilai per faktur; bila difilter kategori, diskon dan piutang dibagi proporsional
+        foreach ($rows as $inv) {
+            $lines = $cat ? $inv->details->filter(fn ($l) => $l->product->category_id == $cat) : $inv->details;
+            $porsi = $inv->total_subtotal ? $lines->sum('subtotal') / $inv->total_subtotal : 0;
+            $inv->jumlah_item = $lines->count();
+            $inv->nilai = $cat ? (int) round($inv->grand_total * $porsi) : $inv->grand_total;
+            $inv->nilai_sisa = $cat ? (int) round($inv->sisa_piutang * $porsi) : $inv->sisa_piutang;
+        }
         if (($f['export'] ?? null) === 'csv') return $this->csv($rows);
         $kotor = $hpp = $diskon = 0;
         foreach ($rows as $inv) {
@@ -40,7 +48,7 @@ class ReportController extends Controller
             $diskon += $inv->total_subtotal ? $inv->diskon * $sub / $inv->total_subtotal : 0;
         }
         return view('laporan', ['rows' => $rows, 'f' => $f, 'kotor' => $kotor, 'hpp' => $hpp, 'laba' => $kotor - $diskon - $hpp,
-            'jatuh' => $rows->filter(fn ($i) => $i->sisa_piutang && $i->tanggal_jatuh_tempo?->lte(today()))->sum('sisa_piutang'),
+            'jatuh' => $rows->filter(fn ($i) => $i->sisa_piutang && $i->tanggal_jatuh_tempo?->lte(today()))->sum('nilai_sisa'),
             'customers' => Customer::all(), 'categories' => Category::all()]);
     }
     private function csv($rows)
@@ -51,7 +59,7 @@ class ReportController extends Controller
             foreach ($rows as $i) {
                 $nama = $i->customer->nama_toko ?? 'Pembeli Umum';
                 if (preg_match('/^[=+\-@]/', $nama)) $nama = "'".$nama;
-                fputcsv($out, [$i->no_faktur, $i->tanggal_faktur->format('Y-m-d'), $nama, $i->details->count(), $i->grand_total,
+                fputcsv($out, [$i->no_faktur, $i->tanggal_faktur->format('Y-m-d'), $nama, $i->jumlah_item, $i->nilai,
                     $i->jenis_transaksi, $i->tanggal_jatuh_tempo?->format('Y-m-d'), $i->status_bayar]);
             }
             fclose($out);

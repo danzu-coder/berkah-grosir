@@ -5,6 +5,9 @@
 
     <form method="post" action="/master/{{ $type }}{{ $edit ? '/'.$edit->id : '' }}" class="box grid">
         @csrf
+        @if ($type === 'produk' && $edit)
+            <input type="hidden" name="stok_lama" value="{{ $edit->stok_gudang }}">
+        @endif
 
         @foreach ($fields as $name => [$label])
             <label>
@@ -19,7 +22,7 @@
                     <input
                         name="{{ $name }}"
                         type="{{ $name === 'password' ? 'password' : 'text' }}"
-                        value="{{ $name === 'password' ? '' : old($name, $edit?->$name) }}"
+                        value="{{ $name === 'password' ? '' : ($name === 'stok_gudang' && $edit ? $edit->stok_gudang : old($name, $edit?->$name)) }}"
                     >
                 @endif
             </label>

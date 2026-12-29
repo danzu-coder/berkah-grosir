@@ -11,6 +11,7 @@
             ['Faktur Penjualan', 'Pembeli', true],
             ['Faktur Penjualan', 'Arsip toko', true],
             ['Surat Jalan', 'Supir', false],
+            ['Surat Jalan', 'Pembeli', false],
         ];
     @endphp
 
@@ -84,7 +85,7 @@
 
     @if ($payments->count())
         <div class="box noprint">
-            <h3>Riwayat pelunasan</h3>
+            <h3>Riwayat pembayaran</h3>
             @foreach ($payments as $p)
                 <div>{{ $p->created_at }}: Rp {{ number_format($p->jumlah, 0, ',', '.') }} ({{ $p->metode }})</div>
             @endforeach
