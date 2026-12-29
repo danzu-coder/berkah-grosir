@@ -19,7 +19,7 @@ PHP 8.3+, Laravel 13, MySQL, Blade, CSS, JavaScript
 5. `php artisan key:generate`
 6. Buat database MySQL `berkah_grosir`, sesuaikan `DB_*` di `.env`
 7. `php artisan migrate --seed`
-8. `php artisan serve`, lalu buka http://localhost:8000](http://127.0.0.1:8000
+8. `php artisan serve`, lalu buka http://127.0.0.1:8000
 
 ## Catatan
 - Stok disimpan dalam satuan dasar; satuan besar dikonversi dengan kolom `isi_besar`.
