@@ -28,7 +28,7 @@
             </label>
         @endforeach
 
-        <div>
+        <div class="form-aksi">
             <button>{{ $edit ? 'Simpan perubahan' : 'Tambah' }}</button>
             @if ($edit)
                 <a href="/master/{{ $type }}">Batal</a>

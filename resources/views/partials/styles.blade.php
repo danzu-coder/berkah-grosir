@@ -304,6 +304,15 @@
       gap: 16px;
       margin-bottom: 18px;
     }
+    .form-aksi {
+      align-self: end;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .form-aksi button {
+      min-height: 44px;
+    }
     .box {
       background: var(--white);
       border: 2px solid var(--ink);
