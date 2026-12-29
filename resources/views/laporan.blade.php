@@ -39,11 +39,11 @@
                 @endforeach
             </select>
         </label>
-        <div>
-            <button>Terapkan</button>
-            <button name="export" value="csv">Ekspor CSV</button>
-            <button type="button" onclick="window.print()">Cetak / PDF</button>
-        </div>
+             <div class="form-actions" style="grid-column: span 2; align-self: end;">
+                <button>Terapkan</button>
+                <button name="export" value="csv">Ekspor CSV</button>
+                <button type="button" onclick="window.print()">Cetak / PDF</button>
+            </div>
     </form>
 
     @php
