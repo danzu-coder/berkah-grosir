@@ -2,6 +2,10 @@
 
 @section('isi')
     <h2>Laporan penjualan</h2>
+    <p>
+        Periode: {{ empty($f['dari']) ? 'awal' : \Carbon\Carbon::parse($f['dari'])->format('d/m/Y') }}
+        s.d. {{ empty($f['sampai']) ? 'sekarang' : \Carbon\Carbon::parse($f['sampai'])->format('d/m/Y') }}
+    </p>
 
     <form class="box grid noprint">
         <label>

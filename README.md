@@ -18,7 +18,7 @@ PHP 8.3+, Laravel 13, MySQL, Blade, CSS, JavaScript
 4. `cp .env.example .env`
 5. `php artisan key:generate`
 6. Buat database MySQL `berkah_grosir`, sesuaikan `DB_*` di `.env`
-7. `php artisan migrate --seed`
+7. `php artisan migrate --seed` (membuat tabel, akun uji, dan data contoh)
 8. `php artisan serve`, lalu buka http://127.0.0.1:8000
 
 ## Catatan
@@ -30,3 +30,16 @@ PHP 8.3+, Laravel 13, MySQL, Blade, CSS, JavaScript
 
 ## Manga UI refresh
 Tampilan antarmuka diperbarui dengan tema manga hitam-putih-merah, sidebar responsif, kartu statistik bergaya panel komik, dan halaman login khusus. Perubahan ini berfokus pada Blade/CSS; route dan alur backend tidak diubah.
+
+## Fitur
+- Login dengan dua role (admin dan kasir), password di-hash Bcrypt, percobaan login dibatasi.
+- Dashboard: 4 indikator, grafik 7 hari, transaksi terbaru, stok kritis.
+- Faktur multi-satuan: nomor otomatis, cek stok, peringatan plafon kredit, cicilan, cetak faktur dan surat jalan.
+- Laporan: filter tanggal, toko, status, kategori; ekspor CSV dan PDF.
+
+## Struktur Folder
+- `app/Http/Controllers` : logika login, faktur, master data, laporan
+- `app/Models` : model Eloquent
+- `database/migrations`, `database/seeders` : skema dan data awal
+- `resources/views` : tampilan Blade
+- `tests/Feature` : pengujian alur utama

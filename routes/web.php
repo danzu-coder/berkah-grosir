@@ -1,5 +1,9 @@
 <?php
-use App\Http\Controllers\{AuthController, InvoiceController, MasterController, ReportController};
+
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\InvoiceController;
+use App\Http\Controllers\MasterController;
+use App\Http\Controllers\ReportController;
 use App\Http\Middleware\AdminOnly;
 use Illuminate\Support\Facades\Route;
 

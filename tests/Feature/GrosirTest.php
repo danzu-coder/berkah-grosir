@@ -2,7 +2,10 @@
 
 namespace Tests\Feature;
 
-use App\Models\{Customer, Invoice, Product, User};
+use App\Models\Customer;
+use App\Models\Invoice;
+use App\Models\Product;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Str;
 use Tests\TestCase;
