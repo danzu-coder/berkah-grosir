@@ -657,5 +657,6 @@
       .page:nth-last-child(1 of .page) {
         break-after: auto;
       }
+      
     }
 </style>

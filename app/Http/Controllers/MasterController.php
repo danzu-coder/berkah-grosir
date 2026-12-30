@@ -32,7 +32,7 @@ class MasterController extends Controller
                 'stok_minimum' => ['Stok minimum', 'required|integer|min:0|max:1000000'],
                 'satuan_besar' => ['Satuan besar', 'nullable|max:30|required_with:isi_besar,harga_besar|string'],
                 'isi_besar' => ['Isi satuan besar', 'nullable|integer|min:2|required_with:satuan_besar|max:1000000'],
-                'harga_besar' => ['Harga grosir (per satuan besar)', 'nullable|integer|min:0|required_with:satuan_besar|max:1000000000000']]],
+                'harga_besar' => ['Harga grosir / (satuan besar)', 'nullable|integer|min:0|required_with:satuan_besar|max:1000000000000']]],
             'user' => [User::class, [
                 'name' => ['Nama lengkap', 'required|max:100|string'],
                 'username' => ['Username', "required|alpha_dash|max:50|unique:users,username,$id|string"],
