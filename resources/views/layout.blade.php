@@ -8,14 +8,17 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     @include('partials.styles')
+    @include('partials.responsive')
 </head>
 <body>
     @auth
         <div class="app-shell">
             @include('partials.sidebar')
+            <div class="menu-shade"></div>
 
             <div class="main-area">
                 <header class="topbar">
+                    <button type="button" class="menu-btn" aria-label="Buka menu" aria-expanded="false">☰</button>
                     <span class="topbar-kicker">Panel kontrol / Berkah Grosir</span>
                     <span class="topbar-tag">★ DAILY BUSINESS MODE</span>
                 </header>
