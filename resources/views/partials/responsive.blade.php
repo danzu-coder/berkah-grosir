@@ -14,6 +14,8 @@
     }
     @media screen and (max-width: 850px) {
         input, select, textarea, label input, label select { font-size: 16px; min-height: 44px; }
+        .login-art { display: none; }
+        .login-wrap { min-height: 100vh; min-height: 100dvh; background: var(--paper); }
         .app-shell { display: block; }
         .topbar { position: sticky; top: 0; z-index: 10; justify-content: flex-start; }
         .topbar-tag { display: none; }
