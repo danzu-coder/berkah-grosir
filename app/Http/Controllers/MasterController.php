@@ -37,7 +37,7 @@ class MasterController extends Controller
                 'name' => ['Nama lengkap', 'required|max:100|string'],
                 'username' => ['Username', "required|alpha_dash|max:50|unique:users,username,$id|string"],
                 'email' => ['Email', "required|email|max:100|unique:users,email,$id|string"],
-                'role' => ['Role (admin/kasir)', 'required|in:admin,kasir|string'],
+                'role' => ['Role', 'required|in:admin,kasir'],
                 'password' => ['Password', ($id ? 'nullable' : 'required').'|string|min:8|max:72']]],
             default => abort(404),
         };

@@ -18,6 +18,11 @@
                             <option value="{{ $c->id }}" @selected(old($name, $edit?->$name) == $c->id)>{{ $c->nama_kategori }}</option>
                         @endforeach
                     </select>
+                    @elseif($name==='role')
+    <select name="role" required>
+        <option value="kasir" @selected(old('role', $edit?->role) === 'kasir')>Kasir</option>
+        <option value="admin" @selected(old('role', $edit?->role) === 'admin')>Admin</option>
+    </select>
                 @else
                     <input
                         name="{{ $name }}"
